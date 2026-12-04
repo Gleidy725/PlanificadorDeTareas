@@ -73,21 +73,25 @@ class TaskManager {
 
   // Guarda las tareas en el localStorage
   save() {
-    localStorage.setItem('tasks', JSON.stringify(this.tasks));
-    localStorage.setItem('currentId', this.currentId);
+    const tasksJson = JSON.stringify(this.tasks);
+    localStorage.setItem('tasks', tasksJson);
+
+    const currentId = String(this.currentId);
+    localStorage.setItem('currentId', currentId);
   }
 
   // Trae las tareas guardadas en el localStorage
   load() {
-    const savedTasks = localStorage.getItem('tasks');
-    const savedId = localStorage.getItem('currentId');
+    const tasksJson = localStorage.getItem('tasks');
 
-    if (savedTasks) {
-      this.tasks = JSON.parse(savedTasks);
+    if (tasksJson) {
+      this.tasks = JSON.parse(tasksJson);
     }
 
-    if (savedId) {
-      this.currentId = Number(savedId);
+    const currentId = localStorage.getItem('currentId');
+
+    if (currentId) {
+      this.currentId = Number(currentId);
     }
   }
 
