@@ -154,3 +154,128 @@ body {
 .tarjeta-completada .card-title {
   text-decoration: line-through;
 }
+
+
+/* Reloj digital */
+.reloj-hora {
+  color: var(--lavanda-oscuro);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+#relojFecha {
+  color: var(--texto);
+  font-size: 0.85rem;
+}
+
+
+/* Imagen decorativa del gatito */
+.caja-gatito {
+  background-color: var(--rosa);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagen-gatito {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.texto-gatito {
+  color: var(--rosa-oscuro);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Recordatorio motivacional */
+.caja-recordatorio {
+  background-color: var(--lila);
+  padding: 18px;
+}
+
+.icono-recordatorio {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.caja-recordatorio p {
+  font-size: 0.9rem;
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+
+.gatito-placeholder {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+/* Pizarrón de notas */
+#notasDiarias {
+  background-color: #fffdf5;
+  border: 1px dashed var(--lavanda);
+  border-radius: 14px;
+  resize: vertical;
+  color: var(--texto);
+}
+
+#notasDiarias:focus {
+  border-color: var(--lavanda-oscuro);
+  box-shadow: 0 0 0 0.2rem rgba(185, 167, 240, 0.2);
+}
+
+
+/* Progreso semanal */
+.caja-progreso {
+  background-color: var(--lila);
+}
+
+.texto-progreso {
+  color: var(--texto);
+  font-size: 0.85rem;
+}
+
+.porcentaje-progreso {
+  color: var(--lavanda-oscuro);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.barra-progreso {
+  height: 12px;
+  background-color: white;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.barra-progreso .progress-bar {
+  background-color: var(--lavanda-oscuro);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.separador-progreso {
+  border-top: 1px dashed var(--lavanda);
+  margin: 16px 0 12px;
+}
+
+.dia-semana {
+  background-color: white;
+  color: var(--lavanda-oscuro);
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+

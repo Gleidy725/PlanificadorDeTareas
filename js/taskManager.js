@@ -16,14 +16,14 @@ function createTaskHtml(id, name, description, dueDate, status) {
 
   return '<div class="' + claseTarjeta + '">' +
     '<div class="card-body" data-task-id="' + id + '">' +
-      '<h3 class="card-title h6">' + name + '</h3>' +
-      '<p class="card-text">' + description + '</p>' +
-      '<p class="card-text">Fecha de entrega: ' + dueDate + '</p>' +
-      '<span class="badge ' + claseEtiqueta + '">' + textoEstado + '</span>' +
-      '<button type="button" class="btn btn-sm boton-lavanda done-button d-block mt-2">' + textoBoton + '</button>' +
-      '<button type="button" class="delete-button btn btn-sm btn-danger mt-2">Eliminar</button>' +
+    '<h3 class="card-title h6">' + name + '</h3>' +
+    '<p class="card-text">' + description + '</p>' +
+    '<p class="card-text">Fecha de entrega: ' + dueDate + '</p>' +
+    '<span class="badge ' + claseEtiqueta + '">' + textoEstado + '</span>' +
+    '<button type="button" class="btn btn-sm boton-lavanda done-button d-block mt-2">' + textoBoton + '</button>' +
+    '<button type="button" class="delete-button btn btn-sm btn-danger mt-2">Eliminar</button>' +
     '</div>' +
-  '</div>';
+    '</div>';
 }
 
 class TaskManager {
@@ -98,6 +98,9 @@ class TaskManager {
   // Dibuja las tareas en la lista
   render() {
     const listaTareas = document.querySelector('#listaTareas');
+    // Si todavía no existe el contenedor, no intentamos dibujar las tareas.
+    if (!listaTareas) return;
+    
     let html = '';
 
     for (let task of this.tasks) {

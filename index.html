@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,10 +9,12 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/styles.css" rel="stylesheet">
 </head>
+
 <body>
 
   <div class="container-fluid p-3">
     <div class="row g-3">
+
 
       <!-- Columna izquierda -->
       <aside class="col-12 col-lg-2 d-flex flex-column gap-3">
@@ -20,17 +23,47 @@
           <h1 class="titulo-app">Planificador de Tareas</h1>
         </header>
 
-        <nav class="caja d-flex flex-column gap-2">
-          <a href="#calendario" class="btn boton-lavanda">Calendario</a>
-          <button type="button" class="btn boton-rosa" data-bs-toggle="modal" data-bs-target="#modalTarea">
-            Agregar tarea
-          </button>
-        </nav>
 
-        <div class="caja caja-frase flex-grow-1 text-center">
-          <p class="mb-0">Frase motivacional aquí, o imagen o algo más que luego implemente xd</p>
-        </div>
+
+        <!-- Reloj digital -->
+        <section class="caja text-center">
+          <h2 class="titulo-seccion">Mi reloj</h2>
+          <div id="relojHora" class="reloj-hora">00:00:00</div>
+          <p id="relojFecha" class="mb-0">Cargando fecha...</p>
+        </section>
+
+
+        <!-- Imagen decorativa -->
+        <section class="caja caja-gatito text-center">
+          <img src="gato.jpg" alt="Gatitos tiernos" class="imagen-gatito">
+          <p class="mb-0 mt-2 texto-gatito">Hola, solo observamos</p>
+        </section>
+
+
+        <!-- Progreso semanal -->
+        <section class="caja caja-progreso">
+          <h2 class="titulo-seccion">Mi progreso semanal</h2>
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="texto-progreso">Tareas completadas</span>
+            <span id="porcentajeProgreso" class="porcentaje-progreso">0%</span>
+          </div>
+
+          <div class="progress barra-progreso mb-3">
+            <div id="barraProgreso" class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0"
+              aria-valuemin="0" aria-valuemax="100">
+            </div>
+          </div>
+
+          <p id="resumenProgreso" class="texto-progreso text-center mb-0">
+            0 de 0 tareas completadas
+          </p>
+
+          <div class="separador-progreso"></div>
+        </section>
+
       </aside>
+
 
       <!-- Columna central (Es un calendario) -->
       <main class="col-12 col-lg-7 d-flex flex-column gap-3" id="calendario">
@@ -40,7 +73,7 @@
         </div>
 
         <div class="caja text-center">
-          <h3 class="titulo-mes mb-0">Noviembre 2026</h3>
+          <h3 id="mesActual" class="titulo-mes mb-0"></h3>
         </div>
 
         <section class="caja flex-grow-1">
@@ -57,79 +90,36 @@
                   <th>Dom</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">26</button></td>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">27</button></td>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">28</button></td>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">29</button></td>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">30</button></td>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">31</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">1</button></td>
-                </tr>
-                <tr>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">2</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">3</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">4</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">5</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">6</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">7</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">8</button></td>
-                </tr>
-                <tr>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">9</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">10</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">11</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">12</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">13</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">14</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">15</button></td>
-                </tr>
-                <tr>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">16</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">17</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">18</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">19</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">20</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">21</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">22</button></td>
-                </tr>
-                <tr>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">23</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">24</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">25</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">26</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">27</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">28</button></td>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">29</button></td>
-                </tr>
-                <tr>
-                  <td><button class="dia" data-bs-toggle="modal" data-bs-target="#modalTarea">30</button></td>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">1</button></td>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">2</button></td>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">3</button></td>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">4</button></td>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">5</button></td>
-                  <td><button class="dia dia-otro-mes" data-bs-toggle="modal" data-bs-target="#modalTarea">6</button></td>
-                </tr>
-
-
+              <tbody id="calendarioDias">
+                <!-- Los días se generan desde JavaScript -->
               </tbody>
             </table>
           </div>
         </section>
       </main>
 
+
       <!-- Columna derecha -->
       <aside class="col-12 col-lg-3 d-flex flex-column gap-3">
 
-        <section class="caja flex-grow-1">
-          <h2 class="titulo-seccion">Lista de tareas</h2>
+        <!-- Próximas tareas -->
+        <section class="caja">
+          <h2 class="titulo-seccion">Próximas tareas</h2>
+          <div id="proximasTareas" class="d-flex flex-column gap-2">
+            <p class="texto-vacio mb-0">
+              Todavía no hay próximas tareas.
+            </p>
+          </div>
+        </section>
 
-          <div id="listaTareas" class="d-flex flex-column gap-3"></div>
+        <!-- Pizarrón de notas -->
+        <section class="caja flex-grow-1">
+          <h2 class="titulo-seccion">Mi pizarrón</h2>
+          <textarea id="notasDiarias" class="form-control" rows="7" placeholder="Notas"></textarea>
         </section>
 
       </aside>
+
 
     </div>
   </div>
@@ -190,4 +180,5 @@
   <script src="js/taskManager.js"></script>
   <script src="js/index.js"></script>
 </body>
+
 </html>

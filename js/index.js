@@ -13,6 +13,84 @@ taskManager.load();
 taskManager.render();
 console.log(taskManager.tasks);
 
+// Elementos del calendario
+const mesActual = document.querySelector('#mesActual');
+const calendarioDias = document.querySelector('#calendarioDias');
+
+// Fecha para mostrar el calendario
+const fechaCalendario = new Date();
+
+// Convierte una fecha en formato YYYY-MM-DD
+function formatearFecha(fecha) {
+  const anio = fecha.getFullYear();
+  const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+  const dia = String(fecha.getDate()).padStart(2, '0');
+
+  return `${anio}-${mes}-${dia}`;
+}
+
+
+// Genera los días del calendario
+function generarCalendario() {
+  const anio = fechaCalendario.getFullYear();
+  const mes = fechaCalendario.getMonth();
+
+  // Mostrar el nombre del mes y el año
+  const nombreMes = fechaCalendario.toLocaleDateString('es-CO', {
+    month: 'long',
+    year: 'numeric'
+  });
+
+  mesActual.textContent =
+    nombreMes.charAt(0).toUpperCase() + nombreMes.slice(1);
+
+  // Primer día del mes
+  const primerDia = new Date(anio, mes, 1);
+
+  // Último día del mes
+  const ultimoDia = new Date(anio, mes + 1, 0);
+
+  // Ajustar para que la semana comience el lunes
+  const diaInicio = (primerDia.getDay() + 6) % 7;
+
+  const totalDias = ultimoDia.getDate();
+
+  // Cantidad de filas necesarias
+  const totalCeldas = Math.ceil((diaInicio + totalDias) / 7) * 7;
+
+  let html = '';
+
+  for (let i = 0; i < totalCeldas; i++) {
+    if (i % 7 === 0) {
+      html += '<tr>';
+    }
+
+    const fechaDia = new Date(anio, mes, 1 - diaInicio + i);
+    const numeroDia = fechaDia.getDate();
+
+    const esOtroMes = fechaDia.getMonth() !== mes;
+    const claseOtroMes = esOtroMes ? 'dia-otro-mes' : '';
+
+    html += `
+      <td>
+        <button
+          type="button"
+          class="dia ${claseOtroMes}"
+          data-fecha="${formatearFecha(fechaDia)}">
+          ${numeroDia}
+        </button>
+      </td>
+    `;
+
+    if (i % 7 === 6) {
+      html += '</tr>';
+    }
+  }
+
+  calendarioDias.innerHTML = html;
+}
+
+generarCalendario();
 
 // Revisa los datos del formulario.
 // Devuelve un texto con los errores. Si no hay errores devuelve "".
@@ -88,31 +166,33 @@ formulario.addEventListener('submit', function (evento) {
 // Click en la lista de tareas (sirve para los botones de cada tarjeta)
 const listaTareas = document.querySelector('#listaTareas');
 
-listaTareas.addEventListener('click', function (event) {
+if (listaTareas) {
+  listaTareas.addEventListener('click', function (event) {
 
-  // Botón Mark As Done
-  if (event.target.classList.contains('done-button')) {
-    const parentTask = event.target.parentElement;
-    const taskId = Number(parentTask.dataset.taskId);
-    const task = taskManager.getTaskById(taskId);
+    // Botón Mark As Done
+    if (event.target.classList.contains('done-button')) {
+      const parentTask = event.target.parentElement;
+      const taskId = Number(parentTask.dataset.taskId);
+      const task = taskManager.getTaskById(taskId);
 
-    if (task.status === 'DONE') {
-      task.status = 'PORHACER';
-    } else {
-      task.status = 'DONE';
+      if (task.status === 'DONE') {
+        task.status = 'PORHACER';
+      } else {
+        task.status = 'DONE';
+      }
+
+      taskManager.save();
+      taskManager.render();
     }
 
-    taskManager.save();
-    taskManager.render();
-  }
+    // Botón de eliminar
+    if (event.target.classList.contains('delete-button')) {
+      const parentTask = event.target.parentElement;
+      const taskId = Number(parentTask.dataset.taskId);
 
-  // Botón de eliminar
-  if (event.target.classList.contains('delete-button')) {
-    const parentTask = event.target.parentElement;
-    const taskId = Number(parentTask.dataset.taskId);
-
-    taskManager.deleteTask(taskId);
-    taskManager.save();
-    taskManager.render();
-  }
-});
+      taskManager.deleteTask(taskId);
+      taskManager.save();
+      taskManager.render();
+    }
+  })
+};
