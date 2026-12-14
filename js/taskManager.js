@@ -41,7 +41,7 @@ class TaskManager {
       name: name,
       description: description,
       dueDate: dueDate,
-      status: 'PORHACER'
+      status: status
     });
   }
 
@@ -100,7 +100,7 @@ class TaskManager {
     const listaTareas = document.querySelector('#listaTareas');
     // Si todavía no existe el contenedor, no intentamos dibujar las tareas.
     if (!listaTareas) return;
-    
+
     let html = '';
 
     for (let task of this.tasks) {
